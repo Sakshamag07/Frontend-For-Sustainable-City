@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leap City | Smart City Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-dark: #1e3a8a;
+            --primary-light: #3b82f6;
+            --secondary-dark: #065f46;
+            --secondary-light: #34d399;
+            --accent: #d946ef;
+            --bg-light: #f8fafc;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-light);
+            color: #334155;
+        }
+
+        .solution-card {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .solution-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .dashboard-header {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-light) 100%);
+        }
+
+        .status-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .active {
+            background-color: #10b981;
+        }
+
+        .pending {
+            background-color: #f59e0b;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal {
+            background-color: white;
+            border-radius: 0.5rem;
+            padding: 2rem;
+            width: 80%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .data-visualization {
+            background: white;
+            border-radius: 0.5rem;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .modal {
+                width: 95%;
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="dashboard-header text-white py-6 px-4 md:px-12">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center mb-4 md:mb-0">
+                <div class="mr-4 bg-white p-2 rounded-full">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/94667e24-6327-40d7-9783-d2a724e2de95.png" alt="EcoVision Hub logo featuring a green leaf intertwined with digital circuit lines" class="h-12 w-12" />
+                </div>
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold">EcoVision Hub</h1>
+                    <p class="text-blue-100">Smart City Solutions Dashboard</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="relative">
+                    <input type="text" placeholder="Search solutions..." class="px-4 py-2 rounded-full bg-blue-800 bg-opacity-30 text-white placeholder-blue-200 focus:outline-none focus:ring-2 focus:ring-white">
+                    <button class="absolute right-3 top-2 text-blue-200">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <button class="bg-white bg-opacity-20 hover:bg-opacity-30 px-4 py-2 rounded-full flex items-center">
+                    <i class="fas fa-user-circle mr-2"></i>
+                    <span>Admin</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 md:px-12 py-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <div class="bg-white rounded-xl p-6 shadow-md">
+                <h2 class="text-xl font-semibold mb-4">City Overview</h2>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <p class="text-sm text-gray-500">Population</p>
+                        <p class="text-2xl font-bold">1.2M</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Area</p>
+                        <p class="text-2xl font-bold">600 km²</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Energy Use</p>
+                        <p class="text-2xl font-bold text-green-600">↓ 8.2%</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Emissions</p>
+                        <p class="text-2xl font-bold text-green-600">↓ 12.5%</p>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <div class="data-visualization">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ce386d13-9bc0-484c-8e39-bd1b22cea635.png" alt="City metrics dashboard showing graphs of population growth, energy consumption trends, and emission reductions over the past decade" />
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl p-6 shadow-md">
+                <h2 class="text-xl font-semibold mb-4">Alerts & Notifications</h2>
+                <div class="space-y-4 max-h-96 overflow-y-auto">
+                    <div class="flex items-start p-3 bg-red-50 rounded-lg">
+                        <div class="bg-red-500 text-white p-2 rounded-full mr-3">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-medium">Flood Warning</h3>
+                            <p class="text-sm text-gray-600">High probability of flooding in downtown area within 24 hours. Suggested action: Deploy emergency barriers.</p>
+                            <p class="text-xs text-gray-500 mt-1"><i class="far fa-clock mr-1"></i> 15 minutes ago</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start p-3 bg-yellow-50 rounded-lg">
+                        <div class="bg-yellow-500 text-white p-2 rounded-full mr-3">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-medium">Energy Peak</h3>
+                            <p class="text-sm text-gray-600">Expected power demand spike at 7pm. Suggested action: Activate backup generators.</p>
+                            <p class="text-xs text-gray-500 mt-1"><i class="far fa-clock mr-1"></i> 1 hour ago</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start p-3 bg-blue-50 rounded-lg">
+                        <div class="bg-blue-500 text-white p-2 rounded-full mr-3">
+                            <i class="fas fa-recycle"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-medium">Waste Optimization</h3>
+                            <p class="text-sm text-gray-600">New collection routes generated. Estimated fuel savings: 18% compared to current routes.</p>
+                            <p class="text-xs text-gray-500 mt-1"><i class="far fa-clock mr-1"></i> 3 hours ago</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start p-3 bg-green-50 rounded-lg">
+                        <div class="bg-green-500 text-white p-2 rounded-full mr-3">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-medium">Air Quality Alert</h3>
+                            <p class="text-sm text-gray-600">PM2.5 levels improving in industrial district after green zone implementation.</p>
+                            <p class="text-xs text-gray-500 mt-1"><i class="far fa-clock mr-1"></i> 5 hours ago</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="text-2xl font-bold mb-6">Smart City Solutions</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- FloodSense -->
+            <div class="solution-card bg-white rounded-xl p-6 cursor-pointer" onclick="showModal('floodSenseModal')">
+                <div class="flex items-start">
+                    <div class="bg-blue-100 p-3 rounded-xl mr-4">
+                        <i class="fas fa-water text-blue-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg mb-1">FloodSense</h3>
+                        <p class="text-gray-600 text-sm">Predict urban floods using weather and terrain data</p>
+                        <div class="mt-3 flex items-center">
+                            <span class="status-indicator active mr-2"></span>
+                            <span class="text-xs text-gray-500">Active</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Smart Waste -->
+            <div class="solution-card bg-white rounded-xl p-6 cursor-pointer" onclick="showModal('smartWasteModal')">
+                <div class="flex items-start">
+                    <div class="bg-green-100 p-3 rounded-xl mr-4">
+                        <i class="fas fa-trash-alt text-green-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg mb-1">Smart Waste</h3>
+                        <p class="text-gray-600 text-sm">Optimize garbage routes and automate sorting</p>
+                        <div class="mt-3 flex items-center">
+                            <span class="status-indicator active mr-2"></span>
+                            <span class="text-xs text-gray-500">Active</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AirGuard -->
+            <div class="solution-card bg-white rounded-xl p-6 cursor-pointer" onclick="showModal('airGuardModal')">
+                <div class="flex items-start">
+                    <div class="bg-purple-100 p-3 rounded-xl mr-4">
+                        <i class="fas fa-wind text-purple-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg mb-1">AirGuard</h3>
+                        <p class="text-gray-600 text-sm">Forecast pollution and suggest mitigation</p>
+                        <div class="mt-3 flex items-center">
+                            <span class="status-indicator active mr-2"></span>
+                            <span class="text-xs text-gray-500">Active</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EnergyPulse -->
+            <div class="solution-card bg-white rounded-xl p-6 cursor-pointer" onclick="showModal('energyPulseModal')">
+                <div class="flex items-start">
+                    <div class="bg-yellow-100 p-3 rounded-xl mr-4">
+                        <i class="fas fa-bolt text-yellow-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg mb-1">EnergyPulse</h3>
+                        <p class="text-gray-600 text-sm">Predict electricity demand and balance loads</p>
+                        <div class="mt-3 flex items-center">
+                            <span class="status-indicator active mr-2"></span>
+                            <span class="text-xs text-gray-500">Active</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EcoTransit -->
+            <div class="solution-card bg-white rounded-xl p-6 cursor-pointer" onclick="showModal('ecoTransitModal')">
+                <div class="flex items-start">
+                    <div class="bg-indigo-100 p-3 rounded-xl mr-4">
+                        <i class="fas fa-bus text-indigo-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg mb-1">EcoTransit</h3>
+                        <p class="text-gray-600 text-sm">Optimize traffic and promote green mobility</p>
+                        <div class="mt-3 flex items-center">
+                            <span class="status-indicator pending mr-2"></span>
+                            <span class="text-xs text-gray-500">Pilot Phase</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HeatMap AI -->
+            <div class="solution-card bg-white rounded-xl p-6 cursor-pointer" onclick="showModal('heatMapAIModal')">
+                <div class="flex items-start">
+                    <div class="bg-red-100 p-3 rounded-xl mr-4">
+                        <i class="fas fa-temperature-high text-red-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg mb-1">HeatMap AI</h3>
+                        <p class="text-gray-600 text-sm">Detect urban heat islands and suggest cooling strategies</p>
+                        <div class="mt-3 flex items-center">
+                            <span class="status-indicator active mr-2"></span>
+                            <span class="text-xs text-gray-500">Active</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WaterWise -->
+            <div class="solution-card bg-white rounded-xl p-6 cursor-pointer" onclick="showModal('waterWiseModal')">
+                <div class="flex items-start">
+                    <div class="bg-cyan-100 p-3 rounded-xl mr-4">
+                        <i class="fas fa-tint text-cyan-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg mb-1">WaterWise</h3>
+                        <p class="text-gray-600 text-sm">Monitor usage, detect leaks, and optimize irrigation</p>
+                        <div class="mt-3 flex items-center">
+                            <span class="status-indicator active mr-2"></span>
+                            <span class="text-xs text-gray-500">Active</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GreenPlan -->
+            <div class="solution-card bg-white rounded-xl p-6 cursor-pointer" onclick="showModal('greenPlanModal')">
+                <div class="flex items-start">
+                    <div class="bg-emerald-100 p-3 rounded-xl mr-4">
+                        <i class="fas fa-tree text-emerald-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg mb-1">GreenPlan</h3>
+                        <p class="text-gray-600 text-sm">Simulate impact of new infrastructure and plan green zones</p>
+                        <div class="mt-3 flex items-center">
+                            <span class="status-indicator pending mr-2"></span>
+                            <span class="text-xs text-gray-500">Pilot Phase</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EcoNudge -->
+            <div class="solution-card bg-white rounded-xl p-6 cursor-pointer" onclick="showModal('ecoNudgeModal')">
+                <div class="flex items-start">
+                    <div class="bg-lime-100 p-3 rounded-xl mr-4">
+                        <i class="fas fa-lightbulb text-lime-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg mb-1">EcoNudge</h3>
+                        <p class="text-gray-600 text-sm">AI tips for citizens to adopt sustainable habits</p>
+                        <div class="mt-3 flex items-center">
+                            <span class="status-indicator active mr-2"></span>
+                            <span class="text-xs text-gray-500">Active</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CarbonTrack -->
+            <div class="solution-card bg-white rounded-xl p-6 cursor-pointer" onclick="showModal('carbonTrackModal')">
+                <div class="flex items-start">
+                    <div class="bg-gray-100 p-3 rounded-xl mr-4">
+                        <i class="fas fa-chart-line text-gray-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg mb-1">CarbonTrack</h3>
+                        <p class="text-gray-600 text-sm">Dashboard for real-time emissions and reduction strategies</p>
+                        <div class="mt-3 flex items-center">
+                            <span class="status-indicator active mr-2"></span>
+                            <span class="text-xs text-gray-500">Active</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals for each solution -->
+    <div class="overlay" id="floodSenseModal">
+        <div class="modal">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-bold">FloodSense</h2>
+                <button class="text-gray-400 hover:text-gray-500" onclick="hideModal('floodSenseModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="font-semibold mb-2">Description</h3>
+                    <p class="mb-4">FloodSense uses machine learning to analyze weather patterns, terrain data, and historical flooding events to predict urban flooding risks with 92% accuracy. The system provides early warnings and suggests optimal flood mitigation strategies.</p>
+                    <h3 class="font-semibold mb-2">Key Features</h3>
+                    <ul class="list-disc pl-5 mb-4 space-y-1">
+                        <li>Real-time flood risk assessment</li>
+                        <li>Automated emergency service alerts</li>
+                        <li>Infrastructure vulnerability mapping</li>
+                        <li>Historical flood pattern analysis</li>
+                    </ul>
+                    <h3 class="font-semibold mb-2">Current Status</h3>
+                    <div class="flex items-center mb-4">
+                        <span class="status-indicator active mr-2"></span>
+                        <span class="font-medium">Operational in 6 districts</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="data-visualization">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8052d80c-d349-46e3-9b6a-e83a2872ecda.png" alt="Flood risk heatmap overlay on city map showing high-risk areas in red and moderate-risk in yellow with predicted water accumulation levels" />
+                    </div>
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <h3 class="font-semibold mb-2">Recent Alerts</h3>
+                        <div class="space-y-2">
+                            <div class="flex items-start">
+                                <div class="bg-blue-500 text-white p-1 rounded-full mr-2 mt-1">
+                                    <i class="fas fa-exclamation text-xs"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm">Medium risk of flash flooding in Riverdale District predicted for tomorrow afternoon</p>
+                                    <p class="text-xs text-gray-500 mt-1">2 hours ago</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-blue-500 text-white p-1 rounded-full mr-2 mt-1">
+                                    <i class="fas fa-check-circle text-xs"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm">Drainage system upgrade completed in High Park - expected to reduce flood risk by 35%</p>
+                                    <p class="text-xs text-gray-500 mt-1">1 day ago</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Other modals would follow the same pattern -->
+    <!-- Modal for Smart Waste -->
+    <div class="overlay" id="smartWasteModal">
+        <div class="modal">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-bold">Smart Waste</h2>
+                <button class="text-gray-400 hover:text-gray-500" onclick="hideModal('smartWasteModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="font-semibold mb-2">Description</h3>
+                    <p class="mb-4">Our AI-powered waste management system optimizes collection routes, reduces fuel consumption by 23%, and increases recycling rates through automated sorting. The system uses IoT sensors to monitor bin fill levels in real-time.</p>
+                    <h3 class="font-semibold mb-2">Key Features</h3>
+                    <ul class="list-disc pl-5 mb-4 space-y-1">
+                        <li>Dynamic route optimization</li>
+                        <li>Automated waste sorting with 95% accuracy</li>
+                        <li>Real-time fill level monitoring</li>
+                        <li>Predictive maintenance for collection vehicles</li>
+                    </ul>
+                    <h3 class="font-semibold mb-2">Current Status</h3>
+                    <div class="flex items-center mb-4">
+                        <span class="status-indicator active mr-2"></span>
+                        <span class="font-medium">Reduced collection costs by 18% city-wide</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="data-visualization">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/61282aa4-f404-4508-93ae-17a6f2ac353f.png" alt="Smart waste management dashboard showing optimized collection routes and bin fill levels across city districts" />
+                    </div>
+                    <div class="bg-green-50 p-4 rounded-lg">
+                        <h3 class="font-semibold mb-2">Recent Updates</h3>
+                        <div class="space-y-2">
+                            <div class="flex items-start">
+                                <div class="bg-green-500 text-white p-1 rounded-full mr-2 mt-1">
+                                    <i class="fas fa-route text-xs"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm">New optimized routes deployed - expected to save 420 gallons of fuel this week</p>
+                                    <p class="text-xs text-gray-500 mt-1">4 hours ago</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-green-500 text-white p-1 rounded-full mr-2 mt-1">
+                                    <i class="fas fa-recycle text-xs"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm">Recycling contamination rate down to 5.2% from 18% last quarter</p>
+                                    <p class="text-xs text-gray-500 mt-1">2 days ago</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-gray-100 py-8 mt-12">
+        <div class="container mx-auto px-4 md:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="font-bold mb-4">EcoVision Hub</h3>
+                    <p class="text-sm text-gray-600">Empowering sustainable cities through AI-driven solutions for a greener tomorrow.</p>
+                </div>
+                <div>
+                    <h3 class="font-bold mb-4">Solutions</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="text-gray-600 hover:text-blue-600">All Solutions</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-blue-600">Implementation Guide</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-blue-600">Case Studies</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold mb-4">Resources</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="text-gray-600 hover:text-blue-600">API Documentation</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-blue-600">Developer Portal</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-blue-600">Data Privacy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold mb-4">Contact</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center"><i class="fas fa-envelope mr-2 text-gray-600"></i> <a href="mailto:contact@ecovisionhub.city" class="text-gray-600 hover:text-blue-600">contact@ecovisionhub.city</a></li>
+                        <li class="flex items-center"><i class="fas fa-phone mr-2 text-gray-600"></i> <span class="text-gray-600">+1 (555) 123-4567</span></li>
+                        <li class="flex items-center"><i class="fas fa-map-marker-alt mr-2 text-gray-600"></i> <span class="text-gray-600">Green Tower, Eco District</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-200 mt-8 pt-6 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-sm text-gray-500 mb-4 md:mb-0">© 2023 EcoVision Hub. All rights reserved.</p>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-blue-500"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-blue-700"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-gray-700"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function hideModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside content
+        document.querySelectorAll('.overlay').forEach(overlay => {
+            overlay.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    hideModal(this.id);
+                }
+            });
+        });
+
+        // Simulated data visualization for demo purposes
+        document.addEventListener('DOMContentLoaded', function() {
+            // This would be replaced with actual chart libraries like Chart.js in production
+            console.log('Dashboard loaded - ready to implement data visualizations');
+        });
+    </script>
+</body>
+</html>
+
